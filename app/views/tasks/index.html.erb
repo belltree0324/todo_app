@@ -1,0 +1,21 @@
+<h1>ToDoリスト</h1>
+
+<%= form_with(model: Task.new, local: true) do |form| %>
+  <%= form.label :title %>
+  <%= form.text_field :title %>
+  <%= form.submit "追加" %>
+<% end %>
+
+<ul>
+  <% @tasks.each do |task| %>
+    <li>
+      <%= tasl.title %>
+      <% if task.done %>
+        ✅
+      <% else %>
+        <%= link_to "完了", task_path(task, task: { done: true}), method: :patch %>
+      <% end %>
+      <%= link_to "削除", task, method: :delete, data: { confirm: "削除しますか？" } %>
+    </li>
+  <% end %>
+</ul>
